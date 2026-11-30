@@ -71,7 +71,11 @@ kotlin {
 
 android {
     namespace = "app.orbit.launcher"
-    compileSdk = 37
+    // 37.2, not 37: Compose 1.13 (BOM 2026.11.01) refuses to build against anything
+    // below API 37.1, and 37.2 is the stable minor release.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "app.orbit.launcher"
