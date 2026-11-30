@@ -71,7 +71,11 @@ kotlin {
 
 android {
     namespace = "app.orbit.launcher"
-    compileSdk = 37
+    // 37.2, not 37: Compose 1.13 (BOM 2026.11.01) refuses to build against anything
+    // below API 37.1, and 37.2 is the stable minor release.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "app.orbit.launcher"
@@ -155,7 +159,7 @@ android {
 dependencies {
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.activity:activity-compose:1.13.0")
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.11.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
